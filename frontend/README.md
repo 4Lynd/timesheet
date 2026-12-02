@@ -17,6 +17,7 @@ Sumber kebutuhan: [`docs/PRD.md`](docs/PRD.md). Rencana kerja: [`docs/PLAN.md`](
 6. [Struktur folder](#6-struktur-folder)
 7. [Dokumentasi API](#7-dokumentasi-api)
 8. [Dokumen lain](#8-dokumen-lain)
+9. [Etc.] (#9-seeder-dan-start)
 
 ## 1. Versi dependency
 
@@ -284,14 +285,38 @@ Invoke-WebRequest http://localhost:8080/v3/api-docs -OutFile docs\openapi.json
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Keputusan teknis dan keterbatasan yang diketahui |
 | [`docs/PROMPT_LOG.md`](docs/PROMPT_LOG.md) | Log prompt AI per fase |
 
-## Backend 
-cd /Volumes/Workspace/EKSAD/Timesheet1
-bash scripts/run-backend.sh
+## 9. Start Dan Seeder
+    
+    ## Backend
+    cd /Volumes/Workspace/EKSAD/Timesheet1
+    bash scripts/run-backend.sh
 
-## Frontend
-cd /Volumes/Workspace/EKSAD/Timesheet1/frontend
-npm run dev
+    ## Frontend
+    cd /Volumes/Workspace/EKSAD/Timesheet1/frontend
+    npm run dev
 
-## seedpw exam
-cd /Volumes/Workspace/EKSAD/Timesheet1
-grep SEED .env
+    ## cek seedpw exam
+    cd /Volumes/Workspace/EKSAD/Timesheet1
+    grep SEED .env
+
+    ## Add New Admin (CLI) / Gui (ok)
+        cd backend/src/main/resources/db/migration
+        cat > V2__seed_admin.sql << 'EOF'
+        INSERT INTO users (name, email, password_hash, role, active)
+        VALUES (
+            'Administrator',
+            'admin@gmail.com',
+            '$2a$10$7gCN/EZ2yN0m/HwYoH8dR.mwS0m7yrWXVUzTrk/tK2fcpcscfHJAW',
+            'ADMIN',
+            TRUE
+        )
+        ON CONFLICT (email) DO NOTHING;
+        EOF
+        ls
+
+        UPDATE users
+    SET name = 'Nama Baru',
+        email = 'emailbaru@contoh.com',
+        password_hash = '<HASH_BCRYPT_BARU>',
+        updated_at = CURRENT_TIMESTAMP
+    WHERE email = 'admin@contoh.com' AND role = 'ADMIN';
